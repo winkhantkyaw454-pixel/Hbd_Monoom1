@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Mo Noom 🤍</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:
+        url('https://www.transparenttextures.com/patterns/paper-fibers.png'),
+        linear-gradient(160deg,#f1dfd3,#e4c6b5);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .sparkle{position:absolute;animation:twinkle 3s infinite;opacity:.6}
+
+    .app{
+      width:100%;
+      max-width:500px;
+      background:#fff6ef;
+      border-radius:30px;
+      box-shadow:0 35px 70px rgba(0,0,0,.25);
+      overflow:hidden;
+      animation:fadeUp 1s ease;
+      position:relative;
+      border:2px solid #e2c2b1;
+    }
+
+    .tape{
+      position:absolute;
+      width:120px;
+      height:28px;
+      background:rgba(255,255,255,.6);
+      top:-10px;left:40%;
+      transform:rotate(-4deg);
+      box-shadow:0 6px 10px rgba(0,0,0,.15);
+    }
+
+    header{
+      padding:26px 20px 20px;
+      text-align:center;
+      background:linear-gradient(135deg,#e8c5b4,#f5dfd3);
+      position:relative;
+    }
+
+    header h1{
+      font-family:'Dancing Script',cursive;
+      margin:0;
+      color:#6a3f32;
+      font-size:2.4rem;
+    }
+    header p{
+      margin:6px 0 0;
+      font-size:.9rem;
+      color:#7a5546;
+      font-style:italic;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-around;
+      background:#fffaf6;
+      border-bottom:2px dashed #e4c6b5;
+    }
+    nav button{
+      flex:1;
+      padding:14px 4px;
+      border:none;
+      background:none;
+      font-size:.75rem;
+      cursor:pointer;
+      color:#8a6454;
+      position:relative;
+    }
+    nav button.active::after{
+      content:'❤';
+      position:absolute;
+      bottom:2px;left:50%;
+      transform:translateX(-50%);
+      font-size:.8rem;
+    }
+
+  .tab{
+  display:none;
+  padding:24px;
+  animation:fadeIn .6s ease;
+  max-height:calc(100vh - 120px);
+  overflow-y:auto; /* allows vertical scroll */
+}
+
+    .tab.active{display:block}
+
+    h2{
+      font-family:'Playfair Display',serif;
+      color:#6b4436;
+      margin-top:0;
+    }
+
+    p{font-size:.95rem;line-height:1.8;color:#5e4b43}
+
+    .btn{
+      margin-top:14px;
+      padding:12px 28px;
+      background:linear-gradient(135deg,#c08b72,#e0b199);
+      color:#fff;
+      border:none;
+      border-radius:999px;
+      cursor:pointer;
+      box-shadow:0 10px 22px rgba(192,139,114,.45);
+      font-family:'Dancing Script',cursive;
+      font-size:1.1rem;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .gallery img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      border-radius:18px;
+      box-shadow:0 14px 28px rgba(0,0,0,.3);
+      transform:rotate(var(--r));
+    }
+
+    .kiss{position:absolute;font-size:2.4rem;animation:kissPop 1s ease forwards;pointer-events:none}
+
+    .counter{
+      margin-top:12px;
+      font-family:'Dancing Script',cursive;
+      font-size:1.4rem;
+      color:#8b5e4b;
+      text-align:center;
+    }
+
+    @keyframes fadeUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes kissPop{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
+    @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:.7}}
+  </style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="sparkle" style="top:10%;left:15%">✨</div>
+<div class="sparkle" style="top:80%;left:70%">✦</div>
+<div class="sparkle" style="top:30%;left:85%">✧</div>
+
+<div class="app">
+  <div class="tape"></div>
+  <header>
+    <h1>Mo Noom 🤍</h1>
+    <p>From Baby's KoKo</p>
+  </header>
+
+  <nav>
+    <button class="active" onclick="openTab('home',this)">Home</button>
+    <button onclick="openTab('letter',this)">Letter</button>
+    <button onclick="openTab('memories',this)">Memories</button>
+    <button onclick="openTab('kiss',this)">Kisses</button>
+    <button onclick="openTab('time',this)">Us</button>
+  </nav>
+
+  <div class="tab active" id="home">
+    <h2>Happy Birthday 🎂</h2>
+    <p>Today is your birthday, and I wish you to be the happiest girl in the world. You deserve love, warmth from your KOKO, and beautiful days always.</p>
+    <button class="btn" onclick="startExperience()">Start the Magic ✨</button>
+  </div>
+
+  <div class="tab" id="letter">
+    <h2>Koko yak yin twin phit letter 💌</h2>
+    <p>baby thank you for coming my life and i'm happy to have you <br>Thank you for understanding me and helping me when I’m down, in every way possible: money, motivation, and everything else. Koko hate the distance between us but koko chit dr babay ko pl so i cant let you go<br>Can't wait to see you again baby yay and i miss the time we spent together.</p>
+    <p><strong>— Koko Win</strong></p>
+  </div>
+
+  <div class="tab" id="memories">
+    <h2>Our Memories 📷</h2>
+   <div class="gallery">
+  <img src="photo_2025-12-26_22-47-04.jpg" style="--r:-4deg">
+  <img src="photo_2025-12-26_22-45-02.jpg" style="--r:3deg">
+  <img src="photo_2025-12-26_22-45-51.jpg" style="--r:-2deg">
+  <img src="photo_2025-12-26_22-45-01.jpg" style="--r:5deg">
+  <img src="photo_2025-12-26_23-27-14 (2).jpg" style="--r:-3deg">
+  <img src="photo_2025-12-26_23-27-15.jpg" style="--r:2deg">
+  
+  <!-- last one centered -->
+  <img src="photo_2025-12-26_23-27-14.jpg" style="--r:4deg; grid-column: 1 / -1; justify-self: center;">
+</div>
+
+  </div>
+
+  <div class="tab" id="kiss">
+    <h2>Kiss Attack 💋</h2>
+    <p> Baby tap the button and see what's show up 😘</p>
+    <button class="btn" onclick="spawnKissMultiple()">kiss 💋</button>
+</div>
+
+<style>
+.kiss-img{
+  position:absolute;
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:50%;
+  animation:kissFloat 2s ease forwards;
+  pointer-events:none;
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+@keyframes kissFloat {
+  0% { transform: scale(0) translateY(0); opacity:0; }
+  50% { transform: scale(1.2) translateY(-20px); opacity:1; }
+  100% { transform: scale(1) translateY(-80px); opacity:0; }
+}
+</style>
+
+<script>
+function spawnKissMultiple(){
+    const container = document.getElementById('kiss');
+    for(let i=0; i<3; i++){
+        const img = document.createElement('img');
+        img.className = 'kiss-img';
+        img.src = 'photo_2025-12-26_22-51-39.jpg';
+
+        const rect = container.getBoundingClientRect();
+        const x = rect.left + Math.random() * (rect.width - 100);
+        const y = rect.top + Math.random() * (rect.height - 100);
+
+        img.style.left = x + 'px';
+        img.style.top = y + 'px';
+
+        document.body.appendChild(img);
+        setTimeout(() => img.remove(), 2000);
+    }
+}
+</script>
+  <div class="tab" id="time">
+    <h2>Our Time 🤍</h2>
+    <p>1 year together</p>
+    <p>Anniversary: January 3</p>
+    <div class="counter" id="days"></div>
+  </div>
+</div>
+
+<script>
+  const bgm=document.getElementById('bgm');
+  function startExperience(){bgm.play()}
+
+  function openTab(id,el){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  function enableKiss(){document.body.addEventListener('click',spawnKiss)}
+  function spawnKiss(e){
+    const k=document.createElement('div');k.className='kiss';k.textContent='💋';
+    k.style.left=e.clientX+'px';k.style.top=e.clientY+'px';
+    document.body.appendChild(k);setTimeout(()=>k.remove(),1000)
+  }
+
+  const startDate=new Date('2025-01-03');
+  const diff=Math.floor((new Date()-startDate)/(1000*60*60*24));
+  document.getElementById('days').textContent=diff+' days of us 🤍';
+</script>
+
+</body>
+</html>
